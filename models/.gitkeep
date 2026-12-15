@@ -1,0 +1,1 @@
+# 本目录用于存放本地模型权重（.pt/.onnx/.rknn/.engine），除本文件外均已被 .gitignore 忽略。

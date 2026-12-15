@@ -1,0 +1,89 @@
+# ==============================================================================
+# edge-fl-seg Monorepo .gitignore
+# 原则：代码、配置、文档、规则入 Git；数据集、模型权重、虚拟环境、编译产物一律忽略
+# ==============================================================================
+
+# --- 模型权重与导出产物（走 scp / 网盘同步，严禁提交到 Git）---
+models/*
+!models/.gitkeep
+checkpoints/
+export/out/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.onnx.data
+*.rknn
+*.engine
+*.trt
+*.plan
+*.pb
+*.tflite
+*.weights
+
+# --- 数据集与大体积媒体文件 ---
+data/
+datasets/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+*.mp4
+*.avi
+*.mkv
+*.bag
+
+# --- C / C++ / CMake 编译产物 ---
+build/
+cmake-build-*/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# --- Python / 虚拟环境 / 缓存 ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.conda/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- 训练日志与实验原始输出（汇总后的图表/报告放 docs/）---
+runs/
+logs/
+outputs/
+wandb/
+tb_logs/
+*.log
+events.out.tfevents.*
+
+# --- 系统、编辑器与临时文件 ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.env
+.env.local
